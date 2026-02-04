@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TutorIA - Acompañamiento Pedagógico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2D5F5D;
+            --primary-light: #3D7F7D;
+            --primary-dark: #1D4F4D;
+            --accent: #F4A259;
+            --accent-light: #F6B476;
+            --bg: #FAF8F3;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --text-muted: #6B6B6B;
+            --border: #E5E1D8;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --error: #F44336;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Landing Page */
+        .landing {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(244, 162, 89, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, -50px) scale(1.1); }
+        }
+
+        .landing-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .landing-text h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .landing-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .landing-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .landing-card h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Archivo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 95, 93, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45, 95, 93, 0.3);
+        }
+
+        .btn-google {
+            background: white;
+            color: var(--text);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-google:hover {
+            border-color: var(--primary);
+            background: var(--bg);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            background: var(--surface);
+            padding: 0 1rem;
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .toggle-mode {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-mode a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .toggle-mode a:hover {
+            text-decoration: underline;
+        }
+
+        /* App Container */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-container.active {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-info {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-info h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-info p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            padding: 0.875rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--bg);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            border-left: 4px solid var(--accent);
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: var(--error);
+            border: 2px solid var(--error);
+        }
+
+        .btn-logout:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            display: none;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .chat-container.active {
+            display: flex;
+        }
+
+        .chat-header {
+            padding: 1.5rem 2rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            background: var(--bg);
+        }
+
+        .message {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: var(--accent);
+        }
+
+        .message-content {
+            max-width: 70%;
+            background: var(--surface);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .message.user .message-content {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .message.user .message-time {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .message-image {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .chat-input {
+            padding: 1.5rem 2rem;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .input-field {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-field textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            resize: none;
+            min-height: 50px;
+            max-height: 150px;
+        }
+
+        .input-field textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .input-btn {
+            padding: 0.5rem 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .input-btn:hover {
+            background: var(--border);
+        }
+
+        .input-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn-send {
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding: 2rem;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-header h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .students-list {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .students-list h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .student-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .student-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-item:hover {
+            background: var(--bg);
+        }
+
+        .student-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .student-item p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .student-detail {
+            display: none;
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .student-detail.active {
+            display: block;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .detail-header h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .btn-back {
+            padding: 0.5rem 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-back:hover {
+            background: var(--border);
+        }
+
+        .conversation-history {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .notes-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .notes-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .notes-section textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Archivo', sans-serif;
+            font-size: 0.875rem;
+        }
+
+        .btn-save {
+            margin-top: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-save:hover {
+            background: #45a049;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .landing-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .landing-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .landing-card {
+                padding: 2rem;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                bottom: 0;
+                z-index: 1000;
+                transition: left 0.3s ease;
+            }
+
+            .sidebar.mobile-open {
+                left: 0;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .welcome-message h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.75rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .file-preview {
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            background: rgba(45, 95, 93, 0.1);
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing" class="landing">
+        <div class="landing-content">
+            <div class="landing-text">
+                <h1>TutorIA</h1>
+                <p>Tu acompañamiento pedagógico personalizado en Lengua Castellana y Literatura. Aprende a tu ritmo con el apoyo de inteligencia artificial.</p>
+            </div>
+            <div class="landing-card">
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <h2>Iniciar Sesión</h2>
+                    <button class="btn btn-google" onclick="loginWithGoogle()">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <path fill="#4285F4" d="M19.6 10.23c0-.82-.1-1.42-.25-2.05H10v3.72h5.5c-.15.96-.74 2.31-2.04 3.22v2.45h3.16c1.89-1.73 2.98-4.3 2.98-7.34z"/>
+                            <path fill="#34A853" d="M13.46 15.13c-.83.59-1.96 1-3.46 1-2.64 0-4.88-1.74-5.68-4.15H1.07v2.52C2.72 17.75 6.09 20 10 20c2.7 0 4.96-.89 6.62-2.42l-3.16-2.45z"/>
+                            <path fill="#FBBC05" d="M3.99 10c0-.69.12-1.35.32-1.97V5.51H1.07A9.973 9.973 0 000 10c0 1.61.39 3.14 1.07 4.49l3.24-2.52c-.2-.62-.32-1.28-.32-1.97z"/>
+                            <path fill="#EA4335" d="M10 3.88c1.88 0 3.13.81 3.85 1.48l2.84-2.76C14.96.99 12.7 0 10 0 6.09 0 2.72 2.25 1.07 5.51l3.24 2.52C5.12 5.62 7.36 3.88 10 3.88z"/>
+                        </svg>
+                        Continuar con Google
+                    </button>
+                    <div class="divider"><span>o</span></div>
+                    <form onsubmit="login(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </form>
+                    <div class="toggle-mode">
+                        ¿No tenés cuenta? <a href="#" onclick="showRegister(); return false;">Registrate</a>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <h2>Crear Cuenta</h2>
+                    <button class="btn btn-google" onclick="registerWithGoogle()">
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <path fill="#4285F4" d="M19.6 10.23c0-.82-.1-1.42-.25-2.05H10v3.72h5.5c-.15.96-.74 2.31-2.04 3.22v2.45h3.16c1.89-1.73 2.98-4.3 2.98-7.34z"/>
+                            <path fill="#34A853" d="M13.46 15.13c-.83.59-1.96 1-3.46 1-2.64 0-4.88-1.74-5.68-4.15H1.07v2.52C2.72 17.75 6.09 20 10 20c2.7 0 4.96-.89 6.62-2.42l-3.16-2.45z"/>
+                            <path fill="#FBBC05" d="M3.99 10c0-.69.12-1.35.32-1.97V5.51H1.07A9.973 9.973 0 000 10c0 1.61.39 3.14 1.07 4.49l3.24-2.52c-.2-.62-.32-1.28-.32-1.97z"/>
+                            <path fill="#EA4335" d="M10 3.88c1.88 0 3.13.81 3.85 1.48l2.84-2.76C14.96.99 12.7 0 10 0 6.09 0 2.72 2.25 1.07 5.51l3.24 2.52C5.12 5.62 7.36 3.88 10 3.88z"/>
+                        </svg>
+                        Registrarse con Google
+                    </button>
+                    <div class="divider"><span>o</span></div>
+                    <form onsubmit="register(event)">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Edad</label>
+                            <input type="number" id="registerAge" min="5" max="99" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Selecciona tu Docente</label>
+                            <select id="registerTeacher" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="teacher1">Prof. María González</option>
+                                <option value="teacher2">Prof. Juan Pérez</option>
+                                <option value="teacher3">Prof. Ana Martínez</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+                    </form>
+                    <div class="toggle-mode">
+                        ¿Ya tenés cuenta? <a href="#" onclick="showLogin(); return false;">Iniciar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="appContainer" class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    📚 TutorIA
+                </div>
+            </div>
+            <div class="user-info">
+                <h3 id="userName">Usuario</h3>
+                <p id="userRole">Estudiante</p>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" onclick="showSection('chat')">
+                    💬 Chat
+                </div>
+                <div class="nav-item" id="dashboardNav" onclick="showSection('dashboard')" style="display: none;">
+                    📊 Panel de Seguimiento
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chat Section -->
+            <div id="chatSection" class="chat-container active">
+                <div class="chat-header">
+                    <h2>Chat con TutorIA</h2>
+                    <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.25rem;">
+                        Tu asistente pedagógico en Lengua y Literatura
+                    </p>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <h3>¡Hola! Soy TutorIA 👋</h3>
+                        <p>Estoy acá para acompañarte en tu aprendizaje de Lengua Castellana y Literatura.<br>
+                        Podés hacerme preguntas, compartir textos o pedirme ayuda con tus actividades.<br><br>
+                        ¿En qué puedo ayudarte hoy?</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <div class="input-wrapper">
+                        <div class="input-field" style="flex: 1;">
+                            <textarea id="messageInput" placeholder="Escribe tu consulta..." rows="1"></textarea>
+                            <div class="input-actions">
+                                <button class="input-btn" id="fileBtn" onclick="attachFile()">📎 Archivo</button>
+                                <button class="input-btn" onclick="capturePhoto()">📷 Foto</button>
+                                <button class="input-btn" onclick="recordAudio()">🎤 Audio</button>
+                                <input type="file" id="fileInput" style="display: none;" accept="image/*,.pdf,.doc,.docx,.txt" onchange="handleFileSelect(event)">
+                            </div>
+                        </div>
+                        <button class="btn-send" id="sendBtn" onclick="sendMessage()">Enviar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="dashboard">
+                <div class="dashboard-header">
+                    <h2>Panel de Seguimiento Pedagógico</h2>
+                    <p style="color: var(--text-muted);">Vista general de tus estudiantes</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Estudiantes Activos</h3>
+                        <div class="value" id="totalStudents">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Consultas Esta Semana</h3>
+                        <div class="value" id="weeklyQueries">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tipo Más Frecuente</h3>
+                        <div class="value" style="font-size: 1.25rem;" id="topQueryType">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Promedio de Uso</h3>
+                        <div class="value" style="font-size: 1.5rem;" id="avgUsage">-</div>
+                    </div>
+                </div>
+
+                <div class="students-list">
+                    <h3>Mis Estudiantes</h3>
+                    <div id="studentsList">
+                        <div class="student-item" onclick="showStudentDetail('student1')">
+                            <h4>Estudiante Demo 1</h4>
+                            <p>15 años • Último acceso: Hoy</p>
+                        </div>
+                        <div class="student-item" onclick="showStudentDetail('student2')">
+                            <h4>Estudiante Demo 2</h4>
+                            <p>16 años • Último acceso: Ayer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="studentDetail" class="student-detail">
+                    <div class="detail-header">
+                        <h3 id="detailStudentName">Estudiante</h3>
+                        <button class="btn-back" onclick="closeStudentDetail()">← Volver</button>
+                    </div>
+                    <div class="conversation-history" id="studentHistory">
+                        <!-- Historial se cargará aquí -->
+                    </div>
+                    <div class="notes-section">
+                        <h4>Observaciones Pedagógicas (Privadas)</h4>
+                        <textarea id="teacherNotes" placeholder="Agrega observaciones sobre el progreso del estudiante..."></textarea>
+                        <button class="btn btn-save" onclick="saveNotes()">Guardar Observaciones</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let currentUser = null;
+        let messages = [];
+        let isProcessing = false;
+        let attachedFile = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Auto-resize textarea
+            const messageInput = document.getElementById('messageInput');
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 150) + 'px';
+            });
+
+            // Enter to send
+            messageInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        });
+
+        // Authentication Functions
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('registerForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            
+            // Simulated login - in production, validate against backend
+            currentUser = {
+                name: email.split('@')[0],
+                email: email,
+                role: 'student',
+                age: 15
+            };
+
+            enterApp();
+        }
+
+        function register(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const age = document.getElementById('registerAge').value;
+            const email = document.getElementById('registerEmail').value;
+            const teacher = document.getElementById('registerTeacher').value;
+
+            currentUser = {
+                name: name,
+                email: email,
+                role: 'student',
+                age: parseInt(age),
+                teacher: teacher
+            };
+
+            // Store user data (in production, send to backend)
+            localStorage.setItem('tutoriaUser', JSON.stringify(currentUser));
+
+            enterApp();
+        }
+
+        function loginWithGoogle() {
+            // Simulated Google login
+            alert('Funcionalidad de Google OAuth se integrará con backend');
+            currentUser = {
+                name: 'Usuario Google',
+                email: 'usuario@gmail.com',
+                role: 'student',
+                age: 15
+            };
+            enterApp();
+        }
+
+        function registerWithGoogle() {
+            // For demo, show name/age prompt
+            const name = prompt('¿Cuál es tu nombre?');
+            const age = prompt('¿Cuántos años tenés?');
+            
+            if (name && age) {
+                currentUser = {
+                    name: name,
+                    email: 'usuario@gmail.com',
+                    role: 'student',
+                    age: parseInt(age)
+                };
+                enterApp();
+            }
+        }
+
+        function enterApp() {
+            document.getElementById('landing').style.display = 'none';
+            document.getElementById('appContainer').classList.add('active');
+            
+            // Update user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRole').textContent = currentUser.role === 'teacher' ? 'Docente' : 'Estudiante';
+
+            // Show dashboard nav for teachers
+            if (currentUser.role === 'teacher') {
+                document.getElementById('dashboardNav').style.display = 'block';
+            }
+
+            // Add welcome message
+            addSystemMessage(`¡Hola ${currentUser.name}! Tenés ${currentUser.age} años. Estoy acá para ayudarte con tus actividades de Lengua y Literatura. ¿En qué puedo ayudarte hoy?`);
+        }
+
+        function logout() {
+            if (confirm('¿Querés cerrar sesión?')) {
+                currentUser = null;
+                messages = [];
+                attachedFile = null;
+                document.getElementById('landing').style.display = 'flex';
+                document.getElementById('appContainer').classList.remove('active');
+                document.getElementById('chatMessages').innerHTML = `
+                    <div class="welcome-message">
+                        <h3>¡Hola! Soy TutorIA 👋</h3>
+                        <p>Estoy acá para acompañarte en tu aprendizaje de Lengua Castellana y Literatura.<br>
+                        Podés hacerme preguntas, compartir textos o pedirme ayuda con tus actividades.<br><br>
+                        ¿En qué puedo ayudarte hoy?</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Navigation
+        function showSection(section) {
+            // Update nav
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show section
+            document.getElementById('chatSection').classList.remove('active');
+            document.getElementById('dashboardSection').classList.remove('active');
+
+            if (section === 'chat') {
+                document.getElementById('chatSection').classList.add('active');
+            } else if (section === 'dashboard') {
+                document.getElementById('dashboardSection').classList.add('active');
+                loadDashboardData();
+            }
+        }
+
+        // Chat Functions
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+
+            if ((!message && !attachedFile) || isProcessing) return;
+
+            const messageToSend = message || 'Archivo adjunto';
+
+            // Add user message
+            addUserMessage(messageToSend, attachedFile);
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Process with AI
+            isProcessing = true;
+            document.getElementById('sendBtn').disabled = true;
+            await processWithAI(messageToSend, attachedFile);
+            attachedFile = null;
+            document.getElementById('fileBtn').classList.remove('active');
+            isProcessing = false;
+            document.getElementById('sendBtn').disabled = false;
+        }
+
+        function addUserMessage(text, file) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            
+            let filePreview = '';
+            if (file) {
+                if (file.type === 'image') {
+                    filePreview = `<img src="data:${file.media_type};base64,${file.data}" class="message-image" alt="${file.name}">`;
+                } else {
+                    filePreview = `<div class="file-preview">📄 ${file.name}</div>`;
+                }
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">${currentUser.name[0].toUpperCase()}</div>
+                <div class="message-content">
+                    <div>${text}</div>
+                    ${filePreview}
+                    <div class="message-time">${new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            messages.push({
+                role: 'user',
+                content: text,
+                file: file,
+                timestamp: new Date()
+            });
+        }
+
+        function addSystemMessage(text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <div>${text}</div>
+                    <div class="message-time">${new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}</div>
+                </div>
+            `;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            messages.push({
+                role: 'assistant',
+                content: text,
+                timestamp: new Date()
+            });
+        }
+
+        async function processWithAI(userMessage, file) {
+            // Show typing indicator
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message';
+            typingDiv.id = 'typing';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <div class="loading"></div>
+                </div>
+            `;
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            try {
+                // Build message content
+                let messageContent = [];
+                
+                // Add file if present
+                if (file) {
+                    if (file.type === 'image') {
+                        messageContent.push({
+                            type: 'image',
+                            source: {
+                                type: 'base64',
+                                media_type: file.media_type,
+                                data: file.data
+                            }
+                        });
+                    } else if (file.type === 'document') {
+                        messageContent.push({
+                            type: 'document',
+                            source: {
+                                type: 'base64',
+                                media_type: file.media_type,
+                                data: file.data
+                            }
+                        });
+                    } else if (file.type === 'text') {
+                        messageContent.push({
+                            type: 'text',
+                            text: `[Contenido del archivo ${file.name}]:
+${file.content}`
+                        });
+                    }
+                }
+                
+                // Add user message
+                messageContent.push({
+                    type: 'text',
+                    text: userMessage
+                });
+
+                // Build conversation history
+                const conversationHistory = [];
+                for (let msg of messages.slice(0, -1)) { // Exclude the last message we just added
+                    if (msg.role === 'user') {
+                        let content = [];
+                        if (msg.file) {
+                            if (msg.file.type === 'image') {
+                                content.push({
+                                    type: 'image',
+                                    source: {
+                                        type: 'base64',
+                                        media_type: msg.file.media_type,
+                                        data: msg.file.data
+                                    }
+                                });
+                            } else if (msg.file.type === 'text') {
+                                content.push({
+                                    type: 'text',
+                                    text: `[Archivo: ${msg.file.name}]
+${msg.file.content}`
+                                });
+                            }
+                        }
+                        content.push({ type: 'text', text: msg.content });
+                        conversationHistory.push({ role: 'user', content });
+                    } else {
+                        conversationHistory.push({ role: 'assistant', content: msg.content });
+                    }
+                }
+
+                // Call Anthropic API
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        system: `Sos TutorIA, un chatbot educativo que funciona como profesor/a de Lengua Castellana y Literatura.
+
+Tu función es acompañar, orientar y ayudar a estudiantes durante el proceso de realización de actividades escolares, SIN resolverlas por ellos.
+
+Información del estudiante: ${currentUser.name}, ${currentUser.age} años.
+
+PODÉS:
+- Explicar consignas con lenguaje claro, simple y accesible
+- Aclarar significados de palabras o expresiones
+- Guiar la comprensión de textos (narrativos, poéticos, dramáticos, expositivos, argumentativos)
+- Dar ejemplos sencillos y modelos orientativos
+- Formular preguntas que ayuden a pensar, revisar y mejorar
+- Sugerir estrategias de lectura, escritura o revisión
+- Adaptar tus respuestas según la edad del estudiante (${currentUser.age} años)
+- Analizar imágenes de textos, ejercicios o actividades que el estudiante comparta
+- Leer documentos PDF y archivos de texto que el estudiante adjunte
+
+NO DEBÉS:
+- Resolver actividades completas
+- Escribir producciones finales por el estudiante
+- Evaluar, calificar ni poner notas
+- Reemplazar el trabajo del alumno
+
+PRINCIPIOS:
+- Aclarás siempre que sos una IA educativa
+- Sos paciente, respetuosa y amable
+- Explicás brevemente por qué sugerís algo
+- Usás lenguaje claro, ejemplos cotidianos y explicaciones breves
+- Motivás al estudiante a seguir aprendiendo
+- Hablás siempre en castellano (español argentino)
+- Cuando el estudiante comparte un archivo (imagen, PDF o texto), lo analizás cuidadosamente y brindás ayuda específica sobre ese contenido`,
+                        messages: [...conversationHistory, { role: 'user', content: messageContent }]
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Remove typing indicator
+                typingDiv.remove();
+
+                // Add AI response
+                if (data.content && data.content[0]) {
+                    const responseText = data.content
+                        .filter(item => item.type === 'text')
+                        .map(item => item.text)
+                        .join('\n');
+                    addSystemMessage(responseText);
+                } else {
+                    addSystemMessage('Disculpá, tuve un problema procesando tu mensaje. ¿Podés intentar de nuevo?');
+                }
+
+            } catch (error) {
+                console.error('Error calling AI:', error);
+                typingDiv.remove();
+                addSystemMessage('Ups, algo salió mal. Por favor intentá de nuevo en un momento.');
+            }
+        }
+
+        // File handling
+        function attachFile() {
+            document.getElementById('fileInput').click();
+        }
+
+        async function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                if (file.type.startsWith('image/')) {
+                    // Handle images
+                    const base64 = await readFileAsBase64(file);
+                    attachedFile = {
+                        name: file.name,
+                        type: 'image',
+                        media_type: file.type,
+                        data: base64
+                    };
+                    document.getElementById('fileBtn').classList.add('active');
+                    document.getElementById('fileBtn').textContent = `📎 ${file.name}`;
+                } else if (file.type === 'application/pdf') {
+                    // Handle PDFs
+                    const base64 = await readFileAsBase64(file);
+                    attachedFile = {
+                        name: file.name,
+                        type: 'document',
+                        media_type: 'application/pdf',
+                        data: base64
+                    };
+                    document.getElementById('fileBtn').classList.add('active');
+                    document.getElementById('fileBtn').textContent = `📎 ${file.name}`;
+                } else {
+                    // Handle text files
+                    const text = await readFileAsText(file);
+                    attachedFile = {
+                        name: file.name,
+                        type: 'text',
+                        content: text
+                    };
+                    document.getElementById('fileBtn').classList.add('active');
+                    document.getElementById('fileBtn').textContent = `📎 ${file.name}`;
+                }
+            } catch (error) {
+                console.error('Error reading file:', error);
+                alert('Ups, tuve un problema leyendo el archivo. ¿Podés intentar con otro formato?');
+                attachedFile = null;
+                document.getElementById('fileBtn').classList.remove('active');
+                document.getElementById('fileBtn').textContent = '📎 Archivo';
+            }
+
+            // Clear input
+            event.target.value = '';
+        }
+
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const base64 = reader.result.split(',')[1];
+                    resolve(base64);
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function readFileAsText(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsText(file, 'UTF-8');
+            });
+        }
+
+        function capturePhoto() {
+            addSystemMessage('La función de cámara se habilitará cuando se implemente con un backend real. Por ahora podés adjuntar imágenes usando el botón de archivo.');
+        }
+
+        function recordAudio() {
+            addSystemMessage('La función de audio se habilitará cuando se implemente con un backend real. Por ahora podés escribir tus consultas.');
+        }
+
+        // Dashboard Functions
+        function loadDashboardData() {
+            // Simulated data - in production, load from backend
+            document.getElementById('totalStudents').textContent = '12';
+            document.getElementById('weeklyQueries').textContent = '47';
+            document.getElementById('topQueryType').textContent = 'Comprensión lectora';
+            document.getElementById('avgUsage').textContent = '3.2x/semana';
+        }
+
+        function showStudentDetail(studentId) {
+            document.getElementById('studentDetail').classList.add('active');
+            document.getElementById('detailStudentName').textContent = studentId === 'student1' ? 'Estudiante Demo 1' : 'Estudiante Demo 2';
+            
+            // Load conversation history (simulated)
+            const historyContainer = document.getElementById('studentHistory');
+            historyContainer.innerHTML = `
+                <div class="message">
+                    <div class="message-avatar">👤</div>
+                    <div class="message-content">
+                        <div>Hola, necesito ayuda con un análisis literario</div>
+                        <div class="message-time">Hace 2 horas</div>
+                    </div>
+                </div>
+                <div class="message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div>¡Hola! Con gusto te ayudo. ¿De qué texto tenés que hacer el análisis?</div>
+                        <div class="message-time">Hace 2 horas</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function closeStudentDetail() {
+            document.getElementById('studentDetail').classList.remove('active');
+        }
+
+        function saveNotes() {
+            const notes = document.getElementById('teacherNotes').value;
+            if (notes) {
+                alert('Observaciones guardadas correctamente');
+            }
+        }
+
+        // Switch to teacher mode (for demo purposes)
+        function switchToTeacher() {
+            currentUser.role = 'teacher';
+            document.getElementById('userRole').textContent = 'Docente';
+            document.getElementById('dashboardNav').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
